@@ -701,9 +701,9 @@ const setupSteps = [
 ];
 
 const adminViews = {
-  desk: "Operasyon masasi",
+  desk: "Bugun",
   institutionPages: "Kurumlar",
-  shipping: "Kargo takibi",
+  shipping: "Kargolar",
   management: "Yonetim",
 };
 
@@ -712,22 +712,22 @@ const institutionViews = {
 };
 
 const adminNavItems = [
-  ["desk", "layout", "Operasyon masasi"],
+  ["desk", "layout", "Bugun"],
   ["institutionPages", "building", "Kurumlar"],
-  ["shipping", "truck", "Kargo takibi"],
+  ["shipping", "truck", "Kargolar"],
   ["management", "chart", "Yonetim"],
 ];
 
 const staffNavItems = [
-  ["desk", "layout", "Operasyon masasi"],
-  ["shipping", "truck", "Kargo takibi"],
+  ["desk", "layout", "Bugun"],
+  ["shipping", "truck", "Kargolar"],
 ];
 
 const deskTabs = [
-  ["operations", "Tum isler"],
-  ["approvals", "Onay"],
-  ["deliveries", "Teslimat"],
-  ["verification", "Dogrulama"],
+  ["operations", "Is listesi"],
+  ["approvals", "Onay bekleyen"],
+  ["deliveries", "Teslim edilecek"],
+  ["verification", "Dosya kontrolu"],
   ["alerts", "Uyarilar"],
 ];
 
@@ -2481,37 +2481,20 @@ export default function Home() {
   }
 
   return (
-    <div className="grid min-h-screen grid-cols-[280px_minmax(0,1fr)] max-[1040px]:grid-cols-1">
-      <aside className="flex flex-col gap-6 bg-nav p-6 text-white max-sm:p-4">
+    <div className="grid min-h-screen grid-cols-[240px_minmax(0,1fr)] bg-[#f6f7f9] max-[1040px]:grid-cols-1">
+      <aside className="flex flex-col bg-nav px-4 py-5 text-white max-[1040px]:gap-4 max-sm:p-4">
         <div className="flex items-center gap-3">
-          <div className="grid h-11 w-11 place-items-center rounded-lg bg-amber-100 font-extrabold text-accent-strong">
-            OO
+          <div className="grid h-10 w-10 place-items-center rounded-lg bg-amber-300 font-extrabold text-nav">
+            O
           </div>
           <div>
-            <strong className="block">Operasyon</strong>
-            <span className="block text-sm text-slate-300">Faz 1-10 operasyon paneli</span>
+            <strong className="block">Operasyon Merkezi</strong>
+            <span className="block text-xs text-slate-300">Kirtasiye ekibi</span>
           </div>
-        </div>
-
-        <div className="rounded-lg border border-white/10 bg-white/5 p-4">
-          <span className="text-sm text-slate-300">Aktif kullanici</span>
-          <strong className="my-1 block text-lg">{currentUser.name}</strong>
-          <p className="m-0 text-sm text-slate-300">{currentUser.title}</p>
-          <PlainChip tone={isInternalUser(currentUser) ? "green" : "amber"}>
-            {roleLabel(currentUser)}
-          </PlainChip>
-          {currentUser.parentId ? <p className="mt-2 text-xs text-slate-300">Ust kullanici: Ayse Demir</p> : null}
-          <button
-            type="button"
-            onClick={logout}
-            className="mt-3 w-full rounded-lg bg-white px-3 py-2 text-sm font-extrabold text-nav"
-          >
-            Cikis yap
-          </button>
         </div>
 
         {roleMode === "admin" ? (
-          <nav className="grid gap-2 max-[1040px]:grid-cols-4 max-sm:grid-cols-1" aria-label="Bolumler">
+          <nav className="mt-8 grid gap-1.5 max-[1040px]:mt-0 max-[1040px]:grid-cols-4 max-sm:grid-cols-2" aria-label="Bolumler">
             {navigationItems.map(([view, icon, label]) => (
               <button
                 key={view}
@@ -2519,11 +2502,13 @@ export default function Home() {
                 data-testid={`nav-${view}`}
                 onClick={() => setActiveView(view)}
                 aria-current={activeView === view ? "page" : undefined}
-                className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-100 transition ${
-                  activeView === view ? "bg-nav-soft" : "hover:bg-nav-soft"
+                className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-bold transition ${
+                  activeView === view ? "bg-white text-nav" : "text-slate-200 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                <span className="grid h-6 w-6 place-items-center rounded-md bg-nav-soft text-xs font-bold text-sky-100">
+                <span className={`grid h-7 w-7 place-items-center rounded-md ${
+                  activeView === view ? "bg-emerald-50 text-accent" : "bg-white/10 text-slate-200"
+                }`}>
                   <NavIcon name={icon} />
                 </span>
                 {label}
@@ -2538,20 +2523,43 @@ export default function Home() {
           </div>
         )}
 
-        <div className="mt-auto rounded-lg border border-white/10 bg-white/5 p-4 max-[1040px]:mt-0">
-          <span className="text-sm text-slate-300">Bugunun odagi</span>
-          <strong className="my-1.5 block text-xl">{metrics.focus} kritik is</strong>
-          <p className="m-0 text-sm text-slate-300">Onay, teslimat, gecikme ve dosya dogrulama isleri.</p>
+        <div className="mt-auto border-t border-white/10 pt-4 max-[1040px]:mt-0">
+          <div className="flex items-center gap-3">
+            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-sm font-extrabold">
+              {currentUser.name.split(" ").map((part) => part[0]).join("").slice(0, 2)}
+            </div>
+            <div className="min-w-0 flex-1">
+              <strong className="block truncate text-sm">{currentUser.name}</strong>
+              <span className="block truncate text-xs text-slate-300">{roleLabel(currentUser)}</span>
+            </div>
+            <button
+              type="button"
+              onClick={logout}
+              title="Cikis yap"
+              aria-label="Cikis yap"
+              className="grid h-9 w-9 place-items-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
+            >
+              <NavIcon name="close" />
+            </button>
+          </div>
         </div>
       </aside>
 
-      <main className="min-w-0 p-7 max-sm:p-4">
-        <header className="mb-6 flex items-center justify-between gap-5 max-sm:flex-col max-sm:items-stretch">
+      <main className="min-w-0 px-7 py-6 max-sm:p-4">
+        <header className="mb-7 flex items-center justify-between gap-5 border-b border-line pb-5 max-sm:flex-col max-sm:items-stretch">
           <div>
-            <Eyebrow>{roleMode === "admin" ? roleLabel(currentUser) : "Kurum kullanicisi"}</Eyebrow>
-            <h1 className="text-4xl font-extrabold tracking-normal max-sm:text-3xl">
+            <h1 className="text-3xl font-extrabold tracking-normal max-sm:text-2xl">
               {currentViews[activeView] || "Operasyon masasi"}
             </h1>
+            <p className="mb-0 mt-1 text-sm text-muted">
+              {activeView === "desk"
+                ? `${metrics.focus} is aksiyon bekliyor. Once bekleyenleri tamamlayin.`
+                : activeView === "institutionPages"
+                  ? "Kurum takvimleri, denemeler ve kitap siparisleri."
+                  : activeView === "shipping"
+                    ? "Kargoya verilen siparisler ve teslimat hareketleri."
+                    : "Raporlar, finans, stok ve sistem ayarlari."}
+            </p>
           </div>
           <div className="flex items-center gap-3 max-sm:flex-col max-sm:items-stretch">
             {roleMode === "admin" && activeView === "desk" ? (
@@ -2588,9 +2596,10 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setOperationModalOpen(true)}
-                className="rounded-lg bg-accent px-4 py-2.5 font-extrabold text-white hover:bg-accent-strong"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 font-extrabold text-white hover:bg-accent-strong"
               >
-                Yeni islem
+                <NavIcon name="plus" />
+                Yeni operasyon
               </button>
             ) : null}
           </div>
@@ -2614,35 +2623,104 @@ export default function Home() {
 
         {roleMode === "admin" && activeView === "desk" && (
           <section>
-            <div className="mb-5 grid grid-cols-4 gap-3.5 max-[1040px]:grid-cols-2 max-sm:grid-cols-1">
-              {metrics.cards.map(([label, value, helper]) => (
-                <article key={label} className="rounded-lg border border-line bg-white p-5 shadow-panel">
-                  <span className="text-sm font-bold text-muted">{label}</span>
-                  <strong className="mt-2 block text-3xl leading-none">{value}</strong>
-                  <small className="mt-2.5 block text-muted">{helper}</small>
-                </article>
-              ))}
+            <div className="mb-6 grid grid-cols-[minmax(0,1.5fr)_minmax(300px,0.7fr)] gap-5 max-[1040px]:grid-cols-1">
+              <section className="rounded-lg border border-line bg-white p-5 shadow-panel">
+                <Eyebrow>Hizli baslat</Eyebrow>
+                <h2 className="text-xl font-extrabold">Ne yapmak istiyorsunuz?</h2>
+                <div className="mt-4 grid grid-cols-3 gap-3 max-sm:grid-cols-1">
+                  <button
+                    type="button"
+                    onClick={() => setOperationModalOpen(true)}
+                    className="flex min-h-24 items-start gap-3 rounded-lg border border-line bg-white p-4 text-left hover:border-accent hover:bg-emerald-50"
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-emerald-100 text-accent">
+                      <NavIcon name="plus" />
+                    </span>
+                    <span>
+                      <strong className="block">Operasyon ac</strong>
+                      <small className="mt-1 block text-muted">Deneme veya kitap isi</small>
+                    </span>
+                  </button>
+                  {isAdminUser ? (
+                    <button
+                      type="button"
+                      onClick={() => setActiveView("institutionPages")}
+                      className="flex min-h-24 items-start gap-3 rounded-lg border border-line bg-white p-4 text-left hover:border-amber-400 hover:bg-amber-50"
+                    >
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-amber-100 text-amber-700">
+                        <NavIcon name="building" />
+                      </span>
+                      <span>
+                        <strong className="block">Kurum islemi</strong>
+                        <small className="mt-1 block text-muted">Takvim veya kitap talebi</small>
+                      </span>
+                    </button>
+                  ) : null}
+                  {["admin", "order_staff"].includes(currentUser.role) ? (
+                    <button
+                      type="button"
+                      onClick={() => setActiveView("shipping")}
+                      className="flex min-h-24 items-start gap-3 rounded-lg border border-line bg-white p-4 text-left hover:border-sky-400 hover:bg-sky-50"
+                    >
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sky-100 text-sky-700">
+                        <NavIcon name="truck" />
+                      </span>
+                      <span>
+                        <strong className="block">Kargo takip et</strong>
+                        <small className="mt-1 block text-muted">Gonderi ekle veya sorgula</small>
+                      </span>
+                    </button>
+                  ) : null}
+                </div>
+              </section>
+
+              <section className="rounded-lg bg-nav p-5 text-white">
+                <span className="text-sm font-bold text-slate-300">Bugunun odagi</span>
+                <strong className="mt-2 block text-4xl">{metrics.focus}</strong>
+                <p className="mb-4 mt-1 text-sm text-slate-300">is sizden aksiyon bekliyor</p>
+                <button
+                  type="button"
+                  onClick={() => setDeskTab(approvalItems.length ? "approvals" : deliveryItems.length ? "deliveries" : "alerts")}
+                  className="w-full rounded-lg bg-white px-3 py-2.5 text-sm font-extrabold text-nav hover:bg-amber-100"
+                >
+                  Siradaki ise git
+                </button>
+              </section>
             </div>
 
-            <Panel className="mb-5 bg-blue-50">
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 max-sm:grid-cols-1">
-                <div>
-                  <Eyebrow>Gunluk calisma akisi</Eyebrow>
-                  <h2 className="text-2xl font-extrabold">Tum kuyruklar tek masada</h2>
-                  <p className="mb-0 mt-2 max-w-3xl text-sm text-muted">
-                    Onay, teslimat, dosya dogrulama ve akilli uyarilar artik ayri sayfa degil; bu masadaki sekmelerden
-                    takip edilir.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <PlainChip tone="amber">Onay</PlainChip>
-                  <PlainChip>Teslimat</PlainChip>
-                  <PlainChip tone="green">Kurum paneli</PlainChip>
-                </div>
-              </div>
-            </Panel>
+            <div className="mb-6 grid grid-cols-4 gap-3 max-[1040px]:grid-cols-2 max-sm:grid-cols-1">
+              {[
+                ["approvals", "Onay bekleyen", approvalItems.length, "check", "amber"],
+                ["deliveries", "Teslim edilecek", deliveryItems.length, "truck", "blue"],
+                ["verification", "Dosya kontrolu", verificationItems.length, "fileCheck", "green"],
+                ["alerts", "Riskli is", smartAlerts.length, "bell", "red"],
+              ].map(([tab, label, count, icon, tone]) => {
+                const tones = {
+                  amber: "bg-amber-50 text-amber-700",
+                  blue: "bg-sky-50 text-sky-700",
+                  green: "bg-emerald-50 text-emerald-700",
+                  red: "bg-red-50 text-red-700",
+                };
+                return (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setDeskTab(tab)}
+                    className={`grid min-h-24 grid-cols-[auto_1fr_auto] items-center gap-3 rounded-lg border p-4 text-left transition ${
+                      deskTab === tab ? "border-accent bg-white shadow-panel" : "border-line bg-white hover:border-slate-400"
+                    }`}
+                  >
+                    <span className={`grid h-9 w-9 place-items-center rounded-lg ${tones[tone]}`}>
+                      <NavIcon name={icon} />
+                    </span>
+                    <span className="text-sm font-extrabold">{label}</span>
+                    <strong className="text-2xl">{count}</strong>
+                  </button>
+                );
+              })}
+            </div>
 
-            <div className="mb-5 flex flex-wrap gap-2 rounded-lg border border-line bg-white p-2 shadow-panel">
+            <div className="mb-5 flex flex-wrap gap-1 border-b border-line">
               {deskTabs.map(([tab, label]) => {
                 const counts = {
                   operations: visibleOperations.length,
@@ -2657,11 +2735,13 @@ export default function Home() {
                     key={tab}
                     type="button"
                     onClick={() => setDeskTab(tab)}
-                    className={`rounded-lg px-3 py-2 text-sm font-extrabold transition ${
-                      deskTab === tab ? "bg-accent text-white" : "bg-paper text-ink hover:bg-blue-50"
+                    className={`border-b-2 px-4 py-3 text-sm font-extrabold transition ${
+                      deskTab === tab
+                        ? "border-accent text-accent"
+                        : "border-transparent text-muted hover:border-slate-300 hover:text-ink"
                     }`}
                   >
-                    {label} <span className="ml-1 opacity-80">{counts[tab]}</span>
+                    {label} <span className="ml-1.5 text-xs opacity-70">{counts[tab]}</span>
                   </button>
                 );
               })}
@@ -2672,8 +2752,8 @@ export default function Home() {
               <Panel>
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <div>
-                    <Eyebrow>Durum akisi</Eyebrow>
-                    <h2 className="text-2xl font-extrabold">Acik operasyonlar</h2>
+                    <h2 className="text-xl font-extrabold">Tum operasyonlar</h2>
+                    <p className="mb-0 mt-1 text-sm text-muted">Durumu degistirmek veya ayrintiyi acmak icin bir kayit secin.</p>
                   </div>
                   <select
                     value={statusFilter}
@@ -2708,8 +2788,8 @@ export default function Home() {
 
               <Panel>
                 <div className="mb-4">
-                  <Eyebrow>Kisa izleme</Eyebrow>
-                  <h2 className="text-2xl font-extrabold">Riskler</h2>
+                  <h2 className="text-xl font-extrabold">Once bunlara bakin</h2>
+                  <p className="mb-0 mt-1 text-sm text-muted">Geciken ve sirasi gelen isler.</p>
                 </div>
                 <div className="grid gap-3">
                   {riskItems.length === 0 ? (
@@ -6209,7 +6289,7 @@ function OperationCard({ operation, onAdvance, onDetail, readOnly = false }) {
       : "bg-paper text-ink hover:bg-blue-50";
 
   return (
-    <article className="grid gap-3.5 rounded-lg border border-line bg-white p-3.5">
+    <article className="grid gap-3.5 border-b border-line py-4 last:border-b-0">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3.5 max-sm:grid-cols-1">
         <div>
           <h3 className="m-0 text-lg font-extrabold">
@@ -6235,7 +6315,7 @@ function OperationCard({ operation, onAdvance, onDetail, readOnly = false }) {
           />
         ))}
       </div>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg bg-paper p-3 max-sm:grid-cols-1">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-line pt-3 max-sm:grid-cols-1">
         <div>
           <span className="block text-xs font-extrabold uppercase text-muted">Siradaki aksiyon</span>
           <strong className="mt-1 block">{operation.status === "Kapanis tamamlandi" ? "Akis tamamlandi" : advanceLabel}</strong>
@@ -6275,7 +6355,7 @@ function QueueView({ eyebrow, title, items, emptyText, onAdvance, onDetail }) {
           <EmptyState>{emptyText}</EmptyState>
         ) : (
           items.map((operation) => (
-            <article key={operation.id} className="grid gap-3.5 rounded-lg border border-line bg-white p-3.5">
+            <article key={operation.id} className="grid gap-3.5 border-b border-line py-4 last:border-b-0">
               <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3.5 max-sm:grid-cols-1">
                 <div>
                   <h3 className="m-0 text-lg font-extrabold">

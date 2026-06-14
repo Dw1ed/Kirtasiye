@@ -4,17 +4,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: "#24304a",
-        muted: "#64748b",
-        line: "#d8e2ef",
-        paper: "#f5f8fc",
-        nav: "#1e3a5f",
-        "nav-soft": "#2f5f8f",
-        accent: "#2563eb",
-        "accent-strong": "#1d4ed8",
+        ink: "#202938",
+        muted: "#667085",
+        line: "#dfe3e8",
+        paper: "#f5f6f7",
+        nav: "#172033",
+        "nav-soft": "#27334a",
+        accent: "#16836b",
+        "accent-strong": "#116b58",
       },
       boxShadow: {
-        panel: "0 18px 45px rgba(30, 58, 95, 0.09)",
+        panel: "0 4px 16px rgba(23, 32, 51, 0.06)",
       },
     },
   },
