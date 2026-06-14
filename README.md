@@ -15,16 +15,17 @@ Next.js ve Tailwind CSS ile hazirlanmis Faz 1-10 operasyon otomasyonu prototipi.
 
 - Faz 9 kurum planlama: kuruma ozel deneme takvimi, takvimden otomatik operasyon ve bagimsiz kitap siparis takibi.
 
-## Planlanan Faz 10: Kargo Entegrasyonu
+## Faz 10: Kargo Entegrasyonu
 
 Amac, siparis takip yetkilisinin farkli kargo firmalarina ait gonderileri
 uygulamadan ayrilmadan takip edebilmesidir.
 
-Ilk altyapi surumu tamamlandi: gonderi kaydi, manuel hareket gecmisi, ortak kargo
-durumlari, siparis takip ekrani ve rol bazli veritabani politikalari hazirlandi.
-Gercek kargo API adaptorleri firma erisim bilgileri alindiginda etkinlestirilecektir.
+Gonderi kaydi, manuel hareket gecmisi, ortak kargo durumlari, siparis takip
+ekrani, rol bazli veritabani politikalari ve sunucu tarafli firma adaptorleri
+tamamlandi. Gercek servis sorgulari, ilgili kargo firmasinin kurumsal API erisim
+bilgileri `.env.local` dosyasina eklendiginde etkinlesir.
 
-Planlanan kapsam:
+Tamamlanan kapsam:
 
 - Kitap siparisine kargo firmasi ve takip numarasi baglama.
 - Kargo firmalari icin ortak entegrasyon katmani ve firma bazli adaptorler.
@@ -46,9 +47,9 @@ Planlanan veri yapisi:
 - `shipment_events`: kargo hareket gecmisi.
 - `shipment_sync_logs`: API senkronizasyon ve hata kayitlari.
 
-Kargo firmasi secilmeden once gercek API entegrasyonu yapilmayacaktir. Her firma
-icin kurumsal API hesabi, servis adresi, kimlik bilgileri ve test ortami bilgileri
-gerekecektir.
+Her firma icin kurumsal API hesabi, servis adresi, kimlik bilgileri ve test
+ortami bilgileri gereklidir. Bu bilgiler olmadan sistem manuel kargo hareketi
+ve ortak takip modeliyle calismaya devam eder.
 
 Kargo API katmani `app/api/shipping/track` sunucu rotasinda calisir. API anahtarlari
 tarayiciya gonderilmez. Desteklenen adaptor anahtarlari:
@@ -101,11 +102,19 @@ Ortam degiskenleri `.env.local` dosyasinda tutulur. Ornek degerler `.env.example
 Sol menu sade tutuldu:
 
 - Operasyon masasi
-- CRM
-- Islem ac
-- Kurulum
+- Kurumlar
+- Kargo takibi
 - Yonetim
-- Kurumlar ve hesaplar, yalnizca hesap yonetme yetkisi olan kullanicilarda gorunur.
+
+Rol bazli gorunum:
+
+- Yonetici: Operasyon masasi, Kurumlar, Kargo takibi ve Yonetim.
+- Siparis takip elemani: Operasyon masasi ve Kargo takibi.
+- Deneme takip elemani: Operasyon masasi.
+- Kurum kullanicisi: Yalnizca kendi kurum paneli.
+
+Yeni operasyon acma, deneme takvimi ve kitap talebi islemleri ilgili ekranlarda
+modal olarak acilir; ayri menu sayfalari kullanilmaz.
 
 Operasyon masasi icinde tum gunluk isler sekmelerle takip edilir:
 
